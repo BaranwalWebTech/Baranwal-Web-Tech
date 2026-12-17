@@ -224,7 +224,7 @@ const WorkPage = () => {
 
         @media (max-width: 650px) {
           .bwt-work {
-            padding: 125px 20px 60px;
+            padding: 55px 20px 60px;
           }
 
           .bwt-work-grid {

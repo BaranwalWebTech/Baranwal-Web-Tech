@@ -205,7 +205,7 @@ const FAQPage = () => {
 
         @media (max-width: 600px) {
           .bwt-faq {
-            padding: 135px 18px 65px;
+            padding: 65px 18px 65px;
           }
 
           .bwt-faq-heading {

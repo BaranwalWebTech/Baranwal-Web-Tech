@@ -95,7 +95,9 @@ const services = [
 
 const ServicesPage = () => {
   const { slug } = useParams();
-  const selectedService = services.find((service) => service.slug === slug);
+  const selectedService = services.find(
+    (service) => service.slug === slug
+  );
 
   return (
     <>
@@ -105,7 +107,11 @@ const ServicesPage = () => {
           padding: 175px 30px 85px;
           color: #ffffff;
           background:
-            radial-gradient(ellipse at 85% 15%, rgba(0, 115, 255, 0.15), transparent 35%),
+            radial-gradient(
+              ellipse at 85% 15%,
+              rgba(0, 115, 255, 0.15),
+              transparent 35%
+            ),
             #030c1d;
         }
 
@@ -159,7 +165,10 @@ const ServicesPage = () => {
           border: 1px solid #203751;
           border-radius: 18px;
           text-decoration: none;
-          transition: transform .25s ease, border-color .25s ease, background .25s ease;
+          transition:
+            transform .25s ease,
+            border-color .25s ease,
+            background .25s ease;
         }
 
         .bwt-services-page-card:hover {
@@ -239,6 +248,10 @@ const ServicesPage = () => {
           line-height: 1.8;
         }
 
+        .bwt-service-detail h2 {
+          color: #ffffff;
+        }
+
         .bwt-service-features {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -289,16 +302,27 @@ const ServicesPage = () => {
 
         @media (max-width: 600px) {
           .bwt-services-page {
-            padding: 165px 18px 60px;
+            padding: 90px 18px 60px;
           }
 
           .bwt-services-page-heading {
             margin-bottom: 30px;
           }
 
+          .bwt-services-eyebrow {
+            font-size: 12px;
+          }
+
+          .bwt-services-page-heading h1 {
+            font-size: clamp(36px, 10vw, 48px);
+            line-height: 1.12;
+            margin: 17px 0;
+          }
+
           .bwt-services-page-heading p,
           .bwt-service-detail-intro {
             font-size: 15px;
+            line-height: 1.8;
           }
 
           .bwt-services-page-grid {
@@ -311,9 +335,17 @@ const ServicesPage = () => {
             padding: 23px;
           }
 
+          .bwt-services-page-card h2 {
+            font-size: 19px;
+          }
+
           .bwt-service-features {
             grid-template-columns: 1fr;
             gap: 10px;
+          }
+
+          .bwt-service-back {
+            margin-bottom: 25px;
           }
         }
       `}</style>

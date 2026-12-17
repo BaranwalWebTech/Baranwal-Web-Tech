@@ -1,5 +1,5 @@
 
-import React, { useLayoutEffect } from "react";
+import React, { useEffect } from "react";
 
 import {
   BrowserRouter,
@@ -10,8 +10,10 @@ import {
 
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
+
 import Hero from "./components/sections/Hero";
 import Services from "./components/sections/Services";
+
 import ServicesPage from "./pages/ServicesPage";
 import AboutPage from "./pages/AboutPage";
 import WorkPage from "./pages/WorkPage";
@@ -19,36 +21,11 @@ import ProcessPage from "./pages/ProcessPage";
 import FAQPage from "./pages/FAQPage";
 import ContactPage from "./pages/ContactPage";
 
-// Temporary pages for sections that we will build next
-const pageDetails = {
-  about: {
-    title: "About Baranwal Web & Tech",
-    description:
-      "Learn more about our agency and our approach to digital solutions.",
-  },
-  work: {
-    title: "Our Work",
-    description: "Explore our projects and digital work.",
-  },
-  process: {
-    title: "Our Process",
-    description:
-      "Discover how we plan, design and develop digital solutions.",
-  },
-  faq: {
-    title: "Frequently Asked Questions",
-    description:
-      "Find answers to common questions about our services.",
-  },
-  contact: {
-    title: "Let's Talk About Your Project",
-    description:
-      "Get in touch with Baranwal Web & Tech.",
-  },
-};
+import AdminLogin from "./pages/AdminLogin";
+import AdminDashboard from "./pages/AdminDashboard";
 
-// Temporary inner page component
-const InnerPage = ({ title, description }) => {
+// 404 Page
+const NotFoundPage = () => {
   return (
     <main className="bwt-inner-page">
       <div className="bwt-inner-content">
@@ -56,19 +33,22 @@ const InnerPage = ({ title, description }) => {
           BARANWAL WEB & TECH
         </span>
 
-        <h1>{title}</h1>
+        <h1>404 — Page Not Found</h1>
 
-        <p>{description}</p>
+        <p>
+          Sorry, the page you requested could not be found.
+          Please return to our homepage or explore our services.
+        </p>
       </div>
     </main>
   );
 };
 
-// Reset scroll position whenever the route changes
+// Scroll to top on route change
 const ScrollToTop = () => {
   const { pathname } = useLocation();
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     window.history.scrollRestoration = "manual";
 
     window.scrollTo({
@@ -76,9 +56,6 @@ const ScrollToTop = () => {
       left: 0,
       behavior: "instant",
     });
-
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
   }, [pathname]);
 
   return null;
@@ -99,6 +76,7 @@ const WebsiteLayout = () => {
 
         body {
           margin: 0;
+          padding: 0;
           font-family: Arial, sans-serif;
           background: #030c1d;
         }
@@ -108,9 +86,13 @@ const WebsiteLayout = () => {
           font-family: inherit;
         }
 
-        .bwt-inner-page {
+        #root {
           min-height: 100vh;
-          padding: 190px 25px 80px;
+        }
+
+        .bwt-inner-page {
+          min-height: calc(100vh - 100px);
+          padding: 65px 25px 80px;
           display: flex;
           align-items: flex-start;
           justify-content: center;
@@ -127,7 +109,7 @@ const WebsiteLayout = () => {
         .bwt-inner-content {
           width: 100%;
           max-width: 1200px;
-          margin: auto;
+          margin: 0 auto;
         }
 
         .bwt-inner-label {
@@ -154,9 +136,21 @@ const WebsiteLayout = () => {
           margin: 0;
         }
 
+        @media (max-width: 850px) {
+          .bwt-inner-page {
+            min-height: calc(100vh - 76px);
+            padding: 45px 22px 60px;
+          }
+        }
+
         @media (max-width: 600px) {
           .bwt-inner-page {
-            padding: 160px 20px 60px;
+            min-height: calc(100vh - 76px);
+            padding: 35px 20px 50px;
+          }
+
+          .bwt-inner-content h1 {
+            font-size: 36px;
           }
 
           .bwt-inner-content p {
@@ -168,7 +162,6 @@ const WebsiteLayout = () => {
       <Header />
 
       <Routes>
-        {/* HOME PAGE */}
         <Route
           path="/"
           element={
@@ -179,68 +172,53 @@ const WebsiteLayout = () => {
           }
         />
 
-        {/* ABOUT PAGE */}
         <Route path="/about" element={<AboutPage />} />
 
-        {/* SERVICES LANDING PAGE */}
-        <Route
-          path="/services"
-          element={<ServicesPage />}
-        />
+        <Route path="/services" element={<ServicesPage />} />
 
-        {/* INDIVIDUAL SERVICE PAGES */}
         <Route
           path="/services/:slug"
           element={<ServicesPage />}
         />
 
-        {/* WORK PAGE */}
-        <Route
-          path="/work"
-          element={<WorkPage />}
-        />
-          
+        <Route path="/work" element={<WorkPage />} />
 
-        {/* PROCESS PAGE */}
-        <Route
-          path="/process"
-          element={<ProcessPage/>}
-        />
+        <Route path="/process" element={<ProcessPage />} />
 
-        {/* FAQ PAGE */}
-        <Route
-          path="/faq"
-          element={<FAQPage/>}
-        />
+        <Route path="/faq" element={<FAQPage />} />
 
-        {/* CONTACT PAGE */}
-        <Route
-          path="/contact"
-          element={<ContactPage/>}
-        />
+        <Route path="/contact" element={<ContactPage />} />
 
-        {/* 404 PAGE */}
-        <Route
-          path="*"
-          element={
-            <InnerPage
-              title="404 — Page Not Found"
-              description="The page you requested could not be found."
-            />
-          }
-        />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
+
       <Footer />
     </>
   );
 };
 
-// Application entry
+// Main application
 function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <WebsiteLayout />
+
+      <Routes>
+        {/* Public website */}
+        <Route path="/*" element={<WebsiteLayout />} />
+
+        {/* Admin login */}
+        <Route
+          path="/admin/login"
+          element={<AdminLogin />}
+        />
+
+        {/* Protected admin dashboard */}
+        <Route
+          path="/admin"
+          element={<AdminDashboard />}
+        />
+      </Routes>
     </BrowserRouter>
   );
 }

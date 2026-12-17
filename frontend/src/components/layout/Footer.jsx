@@ -3,11 +3,11 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 function Footer() {
-    const whatsappNumber = "919321324984";
+  const whatsappNumber = "919321324984";
 
-    return (
-        <>
-            <style>{`
+  return (
+    <>
+      <style>{`
         .bwt-footer {
           background: #020916;
           color: #ffffff;
@@ -174,135 +174,140 @@ function Footer() {
         }
       `}</style>
 
-            <footer className="bwt-footer">
-                <div className="footer-container">
+      <footer className="bwt-footer">
+        <div className="footer-container">
 
-                    {/* Brand Section */}
+          <div className="footer-brand">
+            <h2>
+              Baranwal<span>WebTech</span>
+            </h2>
 
-                    <div className="footer-brand">
-                        <h2>
-                            Baranwal<span>WebTech</span>
-                        </h2>
+            <p>
+              We build modern, responsive and professional
+              websites that help businesses grow online.
+              Let's turn your ideas into digital experiences.
+            </p>
+          </div>
 
-                        <p>
-                            We build modern, responsive and professional
-                            websites that help businesses grow online.
-                            Let's turn your ideas into digital experiences.
-                        </p>
-                    </div>
+          <div className="footer-column">
+            <h3>Quick Links</h3>
 
-                    {/* Quick Links */}
+            <ul>
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/about">About Us</Link></li>
+              <li><Link to="/services">Services</Link></li>
+              <li><Link to="/work">Our Work</Link></li>
+              <li><Link to="/process">Our Process</Link></li>
+              <li><Link to="/faq">FAQs</Link></li>
+              <li><Link to="/contact">Contact Us</Link></li>
+            </ul>
+          </div>
 
-                    <div className="footer-column">
-                        <h3>Quick Links</h3>
+          <div className="footer-column">
+            <h3>Our Services</h3>
 
-                        <ul>
-                            <li><Link to="/">Home</Link></li>
-                            <li><Link to="/about">About Us</Link></li>
-                            <li><Link to="/services">Services</Link></li>
-                            <li><Link to="/work">Our Work</Link></li>
-                            <li><Link to="/process">Our Process</Link></li>
-                            <li><Link to="/faq">FAQs</Link></li>
-                            <li><Link to="/contact">Contact Us</Link></li>
-                        </ul>
-                    </div>
+            <ul>
+              <li>
+                <Link to="/services/website-development">
+                  Website Development
+                </Link>
+              </li>
+              <li>
+                <Link to="/services/ecommerce">
+                  E-commerce Solutions
+                </Link>
+              </li>
+              <li>
+                <Link to="/services/custom-web-applications">
+                  Custom Web Applications
+                </Link>
+              </li>
+              <li>
+                <Link to="/services/admin-dashboards">
+                  Admin Dashboards
+                </Link>
+              </li>
+              <li>
+                <Link to="/services/website-redesign">
+                  Website Redesign
+                </Link>
+              </li>
+              <li>
+                <Link to="/services/seo">
+                  SEO Services
+                </Link>
+              </li>
+            </ul>
+          </div>
 
-                    {/* Services */}
+          <div className="footer-column">
+            <h3>Contact Us</h3>
 
-                    <div className="footer-column">
-                        <h3>Our Services</h3>
+            <div className="footer-contact-item">
+              <strong>Email</strong>
+              <a href="mailto:baranwalwebtech@gmail.com">
+                baranwalwebtech@gmail.com
+              </a>
+            </div>
 
-                        <ul>
-                            <li>
-                                <Link to="/services">Website Development</Link>
-                            </li>
-                            <li>
-                                <Link to="/services">E-commerce Websites</Link>
-                            </li>
-                            <li>
-                                <Link to="/services">Website Redesign</Link>
-                            </li>
-                            <li>
-                                <Link to="/services">UI/UX Design</Link>
-                            </li>
-                            <li>
-                                <Link to="/services">Responsive Design</Link>
-                            </li>
-                        </ul>
-                    </div>
+            <div className="footer-contact-item">
+              <strong>Phone</strong>
+              <a href="tel:+919321324984">
+                +91 9321324984
+              </a>
+            </div>
 
-                    {/* Contact Details */}
+            <div className="footer-contact-item">
+              <strong>WhatsApp</strong>
+              <a
+                href={`https://wa.me/${whatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Chat With Us
+              </a>
+            </div>
 
-                    <div className="footer-column">
-                        <h3>Contact Us</h3>
+            <div className="footer-contact-item">
+              <strong>Location</strong>
+              Mumbai, Maharashtra, India
+            </div>
+          </div>
 
-                        <div className="footer-contact-item">
-                            <strong>Email</strong>
-                            <a href="mailto:baranwalwebtech@gmail.com">
-                                baranwalwebtech@gmail.com
-                            </a>
-                        </div>
+        </div>
 
-                        <div className="footer-contact-item">
-                            <strong>Phone</strong>
-                            <a href="tel:+919321324984">
-                                +91 9321324984
-                            </a>
-                        </div>
+        <div className="footer-bottom">
+          <p>
+            © {new Date().getFullYear()} Baranwal WebTech.
+            All Rights Reserved.
+          </p>
 
-                        <div className="footer-contact-item">
-                            <strong>WhatsApp</strong>
-                            <a
-                                href={`https://wa.me/${whatsappNumber}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                Chat With Us
-                            </a>
-                        </div>
+          <p>
+            Designed & Developed by{" "}
+            <Link to="/">Baranwal WebTech</Link>
+          </p>
 
-                        <div className="footer-contact-item">
-                            <strong>Location</strong>
-                            Mumbai, Maharashtra, India
-                        </div>
-                    </div>
+          <div className="footer-social">
+            <a
+              href="https://wa.me/919321324984"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+            >
+              W
+            </a>
 
-                </div>
-
-                {/* Footer Bottom */}
-
-                <div className="footer-bottom">
-                    <p>
-                        © {new Date().getFullYear()} Baranwal WebTech.
-                        All Rights Reserved.
-                    </p>
-
-                    <p>
-                        Designed & Developed by{" "}
-                        <Link to="/">Baranwal WebTech</Link>
-                    </p>
-
-                    <div className="footer-social">
-                        <a
-                            href="https://wa.me/919321324984"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="WhatsApp"
-                        >
-                            W
-                        </a>
-
-                        <a
-                            href="mailto:baranwalwebtech@gmail.com"
-                            aria-label="Email"
-                        >
-                            @
-                        </a>
-                    </div>
-                </div>
-            </footer>
-        </>
-    );
+            <a
+              href="mailto:baranwalwebtech@gmail.com"
+              aria-label="Email"
+            >
+              @
+            </a>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
 }
 
 export default Footer;

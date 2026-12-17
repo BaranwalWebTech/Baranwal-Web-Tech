@@ -167,11 +167,11 @@ const AboutPage = () => {
 
         @media (max-width: 768px) {
           .bwt-about {
-            padding: 125px 20px 60px;
+            padding: 55px 20px 60px;
           }
 
           .bwt-about-hero {
-            padding: 45px 0 60px;
+            padding: 20px 0 60px;
           }
 
           .bwt-about-hero p {

@@ -14,7 +14,8 @@ const Hero = () => {
           overflow: hidden;
           display: flex;
           align-items: center;
-          padding: 115px 0 55px;
+          padding: 55px 0 55px;
+          box-sizing: border-box;
         }
 
         .bwt-hero::before {
@@ -49,6 +50,7 @@ const Hero = () => {
           max-width: 1360px;
           margin: auto;
           padding: 0 30px;
+          box-sizing: border-box;
         }
 
         .bwt-hero-content {
@@ -81,7 +83,7 @@ const Hero = () => {
           line-height: 0.99;
           letter-spacing: -2px;
           font-weight: 800;
-          margin-bottom: 18px;
+          margin: 0 0 18px;
         }
 
         .bwt-hero h1 strong {
@@ -169,8 +171,9 @@ const Hero = () => {
 
         @media (max-width: 900px) {
           .bwt-hero {
-            min-height: 750px;
-            padding-top: 150px;
+            min-height: 700px;
+            padding: 45px 0 40px;
+            align-items: flex-start;
           }
 
           .bwt-hero-visual {
@@ -196,10 +199,11 @@ const Hero = () => {
           }
         }
 
-        @media (max-width: 600px) {
-          .bwt-hero {
+          @media (max-width: 600px) {
+            .bwt-hero {
             min-height: 720px;
-            padding-top: 180px;
+            padding: 10px 0 35px;
+            align-items: flex-start;
           }
 
           .bwt-hero-container {

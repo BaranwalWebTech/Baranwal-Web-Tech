@@ -250,11 +250,11 @@ const ProcessPage = () => {
 
         @media (max-width: 768px) {
           .bwt-process {
-            padding: 125px 20px 60px;
+            padding: 5px 20px 60px;
           }
 
           .bwt-process-hero {
-            padding: 40px 0 55px;
+            padding: 20px 0 55px;
           }
 
           .bwt-process-hero p {
