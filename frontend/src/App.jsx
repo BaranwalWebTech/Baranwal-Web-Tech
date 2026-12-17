@@ -9,10 +9,15 @@ import {
 } from "react-router-dom";
 
 import Header from "./components/layout/Header";
+import Footer from "./components/layout/Footer";
 import Hero from "./components/sections/Hero";
 import Services from "./components/sections/Services";
 import ServicesPage from "./pages/ServicesPage";
 import AboutPage from "./pages/AboutPage";
+import WorkPage from "./pages/WorkPage";
+import ProcessPage from "./pages/ProcessPage";
+import FAQPage from "./pages/FAQPage";
+import ContactPage from "./pages/ContactPage";
 
 // Temporary pages for sections that we will build next
 const pageDetails = {
@@ -192,45 +197,26 @@ const WebsiteLayout = () => {
         {/* WORK PAGE */}
         <Route
           path="/work"
-          element={
-            <InnerPage
-              title={pageDetails.work.title}
-              description={pageDetails.work.description}
-            />
-          }
+          element={<WorkPage />}
         />
+          
 
         {/* PROCESS PAGE */}
         <Route
           path="/process"
-          element={
-            <InnerPage
-              title={pageDetails.process.title}
-              description={pageDetails.process.description}
-            />
-          }
+          element={<ProcessPage/>}
         />
 
         {/* FAQ PAGE */}
         <Route
           path="/faq"
-          element={
-            <InnerPage
-              title={pageDetails.faq.title}
-              description={pageDetails.faq.description}
-            />
-          }
+          element={<FAQPage/>}
         />
 
         {/* CONTACT PAGE */}
         <Route
           path="/contact"
-          element={
-            <InnerPage
-              title={pageDetails.contact.title}
-              description={pageDetails.contact.description}
-            />
-          }
+          element={<ContactPage/>}
         />
 
         {/* 404 PAGE */}
@@ -244,6 +230,7 @@ const WebsiteLayout = () => {
           }
         />
       </Routes>
+      <Footer />
     </>
   );
 };
