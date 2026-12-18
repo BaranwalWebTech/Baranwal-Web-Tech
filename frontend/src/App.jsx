@@ -23,6 +23,7 @@ import ContactPage from "./pages/ContactPage";
 
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
+import CustomerManagement from "./pages/CustomerManagement";
 
 // 404 Page
 const NotFoundPage = () => {
@@ -213,10 +214,16 @@ function App() {
           element={<AdminLogin />}
         />
 
-        {/* Protected admin dashboard */}
+        {/* Admin dashboard */}
         <Route
           path="/admin"
           element={<AdminDashboard />}
+        />
+
+        {/* Customer management */}
+        <Route
+          path="/admin/customers"
+          element={<CustomerManagement />}
         />
       </Routes>
     </BrowserRouter>

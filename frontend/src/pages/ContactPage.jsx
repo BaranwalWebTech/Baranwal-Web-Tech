@@ -1,9 +1,11 @@
+
 import React, { useState } from "react";
 
 function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     service: "",
     message: "",
   });
@@ -53,7 +55,7 @@ function ContactPage() {
           body: JSON.stringify({
             name: formData.name.trim(),
             email: formData.email.trim(),
-            phone: "",
+            phone: formData.phone.trim(),
             subject: formData.service,
             message: formData.message.trim(),
           }),
@@ -77,6 +79,7 @@ function ContactPage() {
       setFormData({
         name: "",
         email: "",
+        phone: "",
         service: "",
         message: "",
       });
@@ -487,6 +490,19 @@ function ContactPage() {
                 required
               />
 
+              <label htmlFor="contact-phone">Your Phone Number</label>
+              <input
+                id="contact-phone"
+                type="tel"
+                name="phone"
+                placeholder="Enter your phone number"
+                value={formData.phone}
+                onChange={handleChange}
+                autoComplete="tel"
+                maxLength={10}
+                required
+              />
+
               <label htmlFor="contact-service">
                 Service Interested In
               </label>
@@ -507,7 +523,9 @@ function ContactPage() {
                 <option value="Website Redesign">
                   Website Redesign
                 </option>
-                <option value="UI/UX Design">UI/UX Design</option>
+                <option value="UI/UX Design">
+                  UI/UX Design
+                </option>
                 <option value="Other">Other</option>
               </select>
 
