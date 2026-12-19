@@ -219,9 +219,9 @@ const WebsiteLayout = () => {
 
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
-      </Suspense>
 
-      <Footer />
+        <Footer />
+      </Suspense>
     </>
   );
 };
