@@ -1,5 +1,5 @@
 
-import React, { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 
 import {
   BrowserRouter,
@@ -10,20 +10,46 @@ import {
 
 import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
+import ProtectedAdminRoute from "./components/ProtectedAdminRoute";
 
-import Hero from "./components/sections/Hero";
-import Services from "./components/sections/Services";
+// Lazy-loaded website components
+const Hero = lazy(() => import("./components/sections/Hero"));
+const Services = lazy(() => import("./components/sections/Services"));
 
-import ServicesPage from "./pages/ServicesPage";
-import AboutPage from "./pages/AboutPage";
-import WorkPage from "./pages/WorkPage";
-import ProcessPage from "./pages/ProcessPage";
-import FAQPage from "./pages/FAQPage";
-import ContactPage from "./pages/ContactPage";
+const ServicesPage = lazy(() => import("./pages/ServicesPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const WorkPage = lazy(() => import("./pages/WorkPage"));
+const ProcessPage = lazy(() => import("./pages/ProcessPage"));
+const FAQPage = lazy(() => import("./pages/FAQPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
 
-import AdminLogin from "./pages/AdminLogin";
-import AdminDashboard from "./pages/AdminDashboard";
-import CustomerManagement from "./pages/CustomerManagement";
+// Lazy-loaded admin components
+const AdminLogin = lazy(() => import("./pages/AdminLogin"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const CustomerManagement = lazy(
+  () => import("./pages/CustomerManagement")
+);
+
+// Loading fallback
+const PageLoader = () => {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      style={{
+        minHeight: "50vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background: "#030c1d",
+        color: "#ffffff",
+        fontSize: "16px",
+      }}
+    >
+      Loading page...
+    </div>
+  );
+};
 
 // 404 Page
 const NotFoundPage = () => {
@@ -55,7 +81,7 @@ const ScrollToTop = () => {
     window.scrollTo({
       top: 0,
       left: 0,
-      behavior: "instant",
+      behavior: "auto",
     });
   }, [pathname]);
 
@@ -162,36 +188,38 @@ const WebsiteLayout = () => {
 
       <Header />
 
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <>
-              <Hero />
-              <Services />
-            </>
-          }
-        />
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <>
+                <Hero />
+                <Services />
+              </>
+            }
+          />
 
-        <Route path="/about" element={<AboutPage />} />
+          <Route path="/about" element={<AboutPage />} />
 
-        <Route path="/services" element={<ServicesPage />} />
+          <Route path="/services" element={<ServicesPage />} />
 
-        <Route
-          path="/services/:slug"
-          element={<ServicesPage />}
-        />
+          <Route
+            path="/services/:slug"
+            element={<ServicesPage />}
+          />
 
-        <Route path="/work" element={<WorkPage />} />
+          <Route path="/work" element={<WorkPage />} />
 
-        <Route path="/process" element={<ProcessPage />} />
+          <Route path="/process" element={<ProcessPage />} />
 
-        <Route path="/faq" element={<FAQPage />} />
+          <Route path="/faq" element={<FAQPage />} />
 
-        <Route path="/contact" element={<ContactPage />} />
+          <Route path="/contact" element={<ContactPage />} />
 
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
 
       <Footer />
     </>
@@ -204,28 +232,47 @@ function App() {
     <BrowserRouter>
       <ScrollToTop />
 
-      <Routes>
-        {/* Public website */}
-        <Route path="/*" element={<WebsiteLayout />} />
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          {/* Public website */}
+          <Route path="/*" element={<WebsiteLayout />} />
 
-        {/* Admin login */}
-        <Route
-          path="/admin/login"
-          element={<AdminLogin />}
-        />
+          {/* Admin login */}
+          <Route
+            path="/admin/login"
+            element={<AdminLogin />}
+          />
 
-        {/* Admin dashboard */}
-        <Route
-          path="/admin"
-          element={<AdminDashboard />}
-        />
+          {/* Protected admin dashboard */}
+          <Route
+            path="/admin"
+            element={
+              <ProtectedAdminRoute
+                requiredPermissions={["read:contacts"]}
+              >
+                <AdminDashboard />
+              </ProtectedAdminRoute>
+            }
+          />
 
-        {/* Customer management */}
-        <Route
-          path="/admin/customers"
-          element={<CustomerManagement />}
-        />
-      </Routes>
+          {/* Protected customer management */}
+          <Route
+            path="/admin/customers"
+            element={
+              <ProtectedAdminRoute
+                requiredPermissions={[
+                  "read:customers",
+                  "create:customers",
+                  "update:customers",
+                  "delete:customers",
+                ]}
+              >
+                <CustomerManagement />
+              </ProtectedAdminRoute>
+            }
+          />
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

@@ -1,5 +1,6 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
+import { Helmet } from "react-helmet-async";
 
 const FAQPage = () => {
   const [activeFAQ, setActiveFAQ] = useState(0);
@@ -49,10 +50,18 @@ const FAQPage = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Frequently Asked Questions | Baranwal Web & Tech</title>
+        <meta
+          name="description"
+          content="Find answers to common questions about website development costs, project timelines, responsive design, website redesign, SEO services and maintenance at Baranwal Web & Tech."
+        />
+      </Helmet>
+
       <style>{`
         .bwt-faq {
           min-height: 100vh;
-          padding: 150px 25px 100px;
+          padding: 55px 25px 90px;
           background: #030c1d;
           color: #ffffff;
           overflow: hidden;
@@ -65,7 +74,7 @@ const FAQPage = () => {
 
         .bwt-faq-heading {
           text-align: center;
-          margin-bottom: 65px;
+          margin-bottom: 55px;
         }
 
         .bwt-faq-tag {
@@ -164,7 +173,7 @@ const FAQPage = () => {
 
         .bwt-faq-cta {
           text-align: center;
-          margin-top: 75px;
+          margin-top: 65px;
           padding: 45px 25px;
           border: 1px solid rgba(0,191,255,0.2);
           border-radius: 16px;
@@ -205,11 +214,11 @@ const FAQPage = () => {
 
         @media (max-width: 600px) {
           .bwt-faq {
-            padding: 65px 18px 65px;
+            padding: 45px 18px 65px;
           }
 
           .bwt-faq-heading {
-            margin-bottom: 40px;
+            margin-bottom: 35px;
           }
 
           .bwt-faq-heading p {
@@ -226,6 +235,11 @@ const FAQPage = () => {
             font-size: 14px;
           }
 
+          .bwt-faq-cta {
+            margin-top: 45px;
+            padding: 35px 20px;
+          }
+
           .bwt-faq-cta h2 {
             font-size: 23px;
           }
@@ -234,7 +248,6 @@ const FAQPage = () => {
 
       <main className="bwt-faq">
         <div className="bwt-faq-container">
-
           <div className="bwt-faq-heading">
             <span className="bwt-faq-tag">
               HAVE QUESTIONS?
@@ -296,7 +309,6 @@ const FAQPage = () => {
               Contact Us →
             </a>
           </div>
-
         </div>
       </main>
     </>

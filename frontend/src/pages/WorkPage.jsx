@@ -1,6 +1,6 @@
 
-import React from "react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 
 const projects = [
   {
@@ -35,10 +35,18 @@ const projects = [
 const WorkPage = () => {
   return (
     <>
+      <Helmet>
+        <title>Our Portfolio & Projects | Baranwal Web & Tech</title>
+        <meta
+          name="description"
+          content="Explore website design and development project concepts by Baranwal Web & Tech. Discover creative, responsive digital experiences for fitness, beauty academies, healthcare and businesses."
+        />
+      </Helmet>
+
       <style>{`
         .bwt-work {
           min-height: 100vh;
-          padding: 155px 5% 90px;
+          padding: 65px 5% 90px;
           background: #030c1d;
           color: #ffffff;
         }
@@ -244,7 +252,6 @@ const WorkPage = () => {
 
       <main className="bwt-work">
         <div className="bwt-work-container">
-
           <span className="bwt-work-label">
             OUR PORTFOLIO
           </span>
@@ -309,7 +316,6 @@ const WorkPage = () => {
               Start a Project →
             </Link>
           </section>
-
         </div>
       </main>
     </>

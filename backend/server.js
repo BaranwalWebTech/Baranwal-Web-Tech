@@ -3,19 +3,31 @@ const express = require("express");
 const dotenv = require("dotenv");
 const helmet = require("helmet");
 const mongoose = require("mongoose");
+const { rateLimit } = require("express-rate-limit");
 
 dotenv.config();
 
-// Import models and routes AFTER loading environment variables
 const Contact = require("./src/models/Contact");
 const adminRoutes = require("./src/routes/adminRoutes");
 const customerRoutes = require("./src/routes/customerRoutes");
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 5000;
+const isProduction = process.env.NODE_ENV === "production";
 
-// CORS configuration
-const allowedOrigins = [
+app.disable("x-powered-by");
+
+// --------------------------------------------------
+// CORS: allow only configured website origins
+// --------------------------------------------------
+
+const configuredOrigins = (process.env.CLIENT_ORIGINS || "")
+  .split(",")
+  .map((origin) => origin.trim().replace(/\/$/, ""))
+  .filter(Boolean);
+
+const developmentOrigins = [
   "http://localhost:5173",
   "http://127.0.0.1:5173",
   "https://psychic-zebra-p7qj9g66x6vq29w7w-5173.app.github.dev",
@@ -24,21 +36,31 @@ const allowedOrigins = [
 function isAllowedOrigin(origin) {
   if (!origin) return true;
 
-  const isExplicitlyAllowed = allowedOrigins.includes(origin);
+  const normalizedOrigin = origin.replace(/\/$/, "");
 
-  const isCodespacesFrontend =
-    /^https:\/\/[a-zA-Z0-9-]+-5173\.app\.github\.dev$/.test(origin);
+  if (configuredOrigins.includes(normalizedOrigin)) {
+    return true;
+  }
 
-  return isExplicitlyAllowed || isCodespacesFrontend;
+  if (!isProduction && developmentOrigins.includes(normalizedOrigin)) {
+    return true;
+  }
+
+  // Dynamic Codespaces URLs are accepted only during development.
+  if (
+    !isProduction &&
+    /^https:\/\/[a-zA-Z0-9-]+-5173\.app\.github\.dev$/.test(origin)
+  ) {
+    return true;
+  }
+
+  return false;
 }
 
-// CORS middleware
 app.use((req, res, next) => {
   const origin = req.headers.origin;
 
   if (origin && !isAllowedOrigin(origin)) {
-    console.log("Blocked CORS origin:", origin);
-
     return res.status(403).json({
       success: false,
       message: "Origin not allowed.",
@@ -69,32 +91,58 @@ app.use((req, res, next) => {
   next();
 });
 
-// Security middleware
-app.use(
-  helmet({
-    crossOriginResourcePolicy: {
-      policy: "cross-origin",
-    },
-  })
-);
+// --------------------------------------------------
+// Security headers and request parsing
+// --------------------------------------------------
 
-// Parse JSON requests
+app.use(helmet());
+
 app.use(express.json({ limit: "10kb" }));
 
-// Health check API
+// --------------------------------------------------
+// Rate limiting
+// --------------------------------------------------
+
+const apiLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 120,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many requests. Please try again later.",
+  },
+});
+
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many contact submissions. Please try again later.",
+  },
+});
+
+app.use("/api", apiLimiter);
+
+// --------------------------------------------------
+// Health check: do not expose database details
+// --------------------------------------------------
+
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     success: true,
-    message: "BWT Backend is running successfully!",
-    database:
-      mongoose.connection.readyState === 1
-        ? "connected"
-        : "disconnected",
+    message: "BWT API is running.",
   });
 });
 
-// Public Contact API
-app.post("/api/contact", async (req, res) => {
+// --------------------------------------------------
+// Public contact form
+// --------------------------------------------------
+
+app.post("/api/contact", contactLimiter, async (req, res) => {
   try {
     const {
       name,
@@ -107,7 +155,9 @@ app.post("/api/contact", async (req, res) => {
     if (
       typeof name !== "string" ||
       typeof email !== "string" ||
-      typeof message !== "string"
+      typeof message !== "string" ||
+      typeof phone !== "string" ||
+      typeof subject !== "string"
     ) {
       return res.status(400).json({
         success: false,
@@ -117,10 +167,8 @@ app.post("/api/contact", async (req, res) => {
 
     const cleanName = name.trim();
     const cleanEmail = email.trim().toLowerCase();
-    const cleanPhone =
-      typeof phone === "string" ? phone.trim() : null;
-    const cleanSubject =
-      typeof subject === "string" ? subject.trim() : null;
+    const cleanPhone = phone.trim();
+    const cleanSubject = subject.trim();
     const cleanMessage = message.trim();
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -140,11 +188,9 @@ app.post("/api/contact", async (req, res) => {
     if (
       cleanName.length > 100 ||
       cleanEmail.length > 254 ||
-      cleanMessage.length > 5000 ||
-      cleanPhone === null ||
       cleanPhone.length > 30 ||
-      cleanSubject === null ||
-      cleanSubject.length > 150
+      cleanSubject.length > 150 ||
+      cleanMessage.length > 5000
     ) {
       return res.status(400).json({
         success: false,
@@ -165,7 +211,6 @@ app.post("/api/contact", async (req, res) => {
     return res.status(201).json({
       success: true,
       message: "Your inquiry has been saved successfully!",
-      contactId: savedContact._id,
     });
   } catch (error) {
     console.error("Contact API error:", error.message);
@@ -177,18 +222,47 @@ app.post("/api/contact", async (req, res) => {
   }
 });
 
-// Admin contact routes
-app.use("/api/admin", adminRoutes);
+// --------------------------------------------------
+// Protected admin routes
+// --------------------------------------------------
 
-// Admin customer management routes
+app.use("/api/admin", adminRoutes);
 app.use("/api/admin/customers", customerRoutes);
 
+// --------------------------------------------------
+// Not found handler
+// --------------------------------------------------
+
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: "API endpoint not found.",
+  });
+});
+
+// --------------------------------------------------
 // Global error handler
+// --------------------------------------------------
+
 app.use((error, req, res, next) => {
   console.error("Server error:", error.message);
 
   if (res.headersSent) {
     return next(error);
+  }
+
+  if (error.type === "entity.too.large") {
+    return res.status(413).json({
+      success: false,
+      message: "Request is too large.",
+    });
+  }
+
+  if (error instanceof SyntaxError && error.status === 400) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid JSON request.",
+    });
   }
 
   const statusCode = error.status || error.statusCode || 500;
@@ -207,17 +281,18 @@ app.use((error, req, res, next) => {
     });
   }
 
-  return res
-    .status(
-      statusCode >= 400 && statusCode < 500 ? statusCode : 500
-    )
-    .json({
-      success: false,
-      message: "Server error. Please try again later.",
-    });
+  return res.status(
+    statusCode >= 400 && statusCode < 500 ? statusCode : 500
+  ).json({
+    success: false,
+    message: "Server error. Please try again later.",
+  });
 });
 
-// Start backend server
+// --------------------------------------------------
+// Start server
+// --------------------------------------------------
+
 async function startServer() {
   try {
     if (!process.env.MONGODB_URI) {
@@ -228,9 +303,15 @@ async function startServer() {
       throw new Error("Auth0 environment variables are missing.");
     }
 
+    if (isProduction && configuredOrigins.length === 0) {
+      throw new Error(
+        "CLIENT_ORIGINS must contain your production frontend URL."
+      );
+    }
+
     await mongoose.connect(process.env.MONGODB_URI);
 
-    console.log("MongoDB connected successfully!");
+    console.log("MongoDB connected successfully.");
 
     app.listen(PORT, "0.0.0.0", () => {
       console.log(`BWT Backend running on port ${PORT}`);

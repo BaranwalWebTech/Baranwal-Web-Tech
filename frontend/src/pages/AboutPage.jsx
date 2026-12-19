@@ -1,26 +1,30 @@
 
-import React from "react";
+import SEO from "../components/SEO";
 
 const AboutPage = () => {
   return (
     <>
+      <SEO
+        title="About Us | Baranwal Web & Tech - Mumbai"
+        description="Learn about Baranwal Web & Tech, a Mumbai-based digital solutions agency focused on modern website design, web development and creating professional digital experiences for businesses."
+      />
+
       <style>{`
         .bwt-about {
           width: 100%;
           min-height: 100vh;
-          padding: 155px 5% 90px;
+          padding: 35px 5% 90px;
           background: #030c1d;
           color: #ffffff;
           overflow: hidden;
         }
-
         .bwt-about-container {
           max-width: 1250px;
           margin: auto;
         }
 
         .bwt-about-hero {
-          padding: 65px 0 85px;
+          padding: 0 0 85px;
           border-bottom: 1px solid rgba(255,255,255,0.09);
         }
 
@@ -201,7 +205,6 @@ const AboutPage = () => {
       <main className="bwt-about">
         <div className="bwt-about-container">
 
-          {/* ABOUT HERO */}
           <section className="bwt-about-hero">
             <span className="bwt-about-label">
               ABOUT BARANWAL WEB & TECH
@@ -221,10 +224,8 @@ const AboutPage = () => {
             </p>
           </section>
 
-          {/* INTRODUCTION */}
           <section className="bwt-about-section">
             <div className="bwt-about-grid">
-
               <div>
                 <span className="bwt-about-label">
                   WHO WE ARE
@@ -259,11 +260,9 @@ const AboutPage = () => {
                   on quality and usability.
                 </p>
               </div>
-
             </div>
           </section>
 
-          {/* MISSION AND VISION */}
           <section className="bwt-about-section">
             <span className="bwt-about-label">
               WHAT DRIVES US
@@ -272,7 +271,6 @@ const AboutPage = () => {
             <h2>Our Mission & Vision</h2>
 
             <div className="bwt-about-values">
-
               <div className="bwt-about-card">
                 <h3>Our Mission</h3>
 
@@ -294,11 +292,9 @@ const AboutPage = () => {
                   solutions.
                 </p>
               </div>
-
             </div>
           </section>
 
-          {/* WHY CHOOSE US */}
           <section className="bwt-about-section">
             <span className="bwt-about-label">
               WHY BARANWAL WEB & TECH
@@ -307,7 +303,6 @@ const AboutPage = () => {
             <h2>What We Focus On</h2>
 
             <div className="bwt-about-values">
-
               <div className="bwt-about-card">
                 <h3>Modern Design</h3>
                 <p>
@@ -339,11 +334,9 @@ const AboutPage = () => {
                   and ongoing technical improvements.
                 </p>
               </div>
-
             </div>
           </section>
 
-          {/* CALL TO ACTION */}
           <section className="bwt-about-cta">
             <h2>Have a Project in Mind?</h2>
 

@@ -1,5 +1,4 @@
 
-import React from "react";
 import heroVisual from "../../assets/bwt-hero-visual.webp";
 
 const Hero = () => {

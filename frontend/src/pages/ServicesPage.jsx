@@ -1,6 +1,6 @@
 
-import React from "react";
 import { Link, useParams } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import {
   Globe,
   ShoppingCart,
@@ -95,16 +95,30 @@ const services = [
 
 const ServicesPage = () => {
   const { slug } = useParams();
+
   const selectedService = services.find(
     (service) => service.slug === slug
   );
 
+  const seoTitle = selectedService
+    ? `${selectedService.title} | Baranwal Web & Tech`
+    : "Website Development & Digital Services | Baranwal Web & Tech";
+
+  const seoDescription = selectedService
+    ? `${selectedService.description} Contact Baranwal Web & Tech in Mumbai to discuss your project.`
+    : "Explore website development, e-commerce solutions, custom web applications, admin dashboards, website redesign, and SEO services by Baranwal Web & Tech in Mumbai.";
+
   return (
     <>
+      <Helmet>
+        <title>{seoTitle}</title>
+        <meta name="description" content={seoDescription} />
+      </Helmet>
+
       <style>{`
         .bwt-services-page {
           min-height: 100vh;
-          padding: 175px 30px 85px;
+          padding: 65px 30px 85px;
           color: #ffffff;
           background:
             radial-gradient(
@@ -302,7 +316,7 @@ const ServicesPage = () => {
 
         @media (max-width: 600px) {
           .bwt-services-page {
-            padding: 90px 18px 60px;
+            padding: 65px 18px 60px;
           }
 
           .bwt-services-page-heading {

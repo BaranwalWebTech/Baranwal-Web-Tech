@@ -1,6 +1,6 @@
 
-import React from "react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 
 const processSteps = [
   {
@@ -74,11 +74,19 @@ const processSteps = [
 const ProcessPage = () => {
   return (
     <>
+      <Helmet>
+        <title>Our Website Development Process | Baranwal Web & Tech</title>
+        <meta
+          name="description"
+          content="Discover the six-step website development process at Baranwal Web & Tech, from project discovery and planning to UI/UX design, development, testing, launch and support."
+        />
+      </Helmet>
+
       <style>{`
         .bwt-process {
           width: 100%;
           min-height: 100vh;
-          padding: 155px 5% 90px;
+          padding: 55px 5% 90px;
           background: #030c1d;
           color: #ffffff;
           overflow: hidden;
@@ -98,7 +106,7 @@ const ProcessPage = () => {
         }
 
         .bwt-process-hero {
-          padding: 55px 0 75px;
+          padding: 0 0 65px;
           border-bottom: 1px solid rgba(255,255,255,0.09);
         }
 
@@ -122,7 +130,7 @@ const ProcessPage = () => {
         }
 
         .bwt-process-heading {
-          margin: 75px 0 40px;
+          margin: 65px 0 40px;
         }
 
         .bwt-process-heading h2 {
@@ -206,7 +214,7 @@ const ProcessPage = () => {
         }
 
         .bwt-process-banner {
-          margin-top: 85px;
+          margin-top: 75px;
           padding: 55px 35px;
           text-align: center;
           border: 1px solid #17456a;
@@ -250,15 +258,23 @@ const ProcessPage = () => {
 
         @media (max-width: 768px) {
           .bwt-process {
-            padding: 5px 20px 60px;
+            padding: 45px 20px 60px;
           }
 
           .bwt-process-hero {
-            padding: 20px 0 55px;
+            padding: 0 0 45px;
+          }
+
+          .bwt-process-hero h1 {
+            font-size: clamp(38px, 9vw, 58px);
           }
 
           .bwt-process-hero p {
             font-size: 16px;
+          }
+
+          .bwt-process-heading {
+            margin: 50px 0 30px;
           }
 
           .bwt-process-grid {
@@ -270,6 +286,7 @@ const ProcessPage = () => {
           }
 
           .bwt-process-banner {
+            margin-top: 55px;
             padding: 40px 20px;
           }
         }
@@ -278,7 +295,6 @@ const ProcessPage = () => {
       <main className="bwt-process">
         <div className="bwt-process-container">
 
-          {/* HERO */}
           <section className="bwt-process-hero">
             <span className="bwt-process-label">
               HOW WE WORK
@@ -298,7 +314,6 @@ const ProcessPage = () => {
             </p>
           </section>
 
-          {/* PROCESS INTRO */}
           <section className="bwt-process-heading">
             <span className="bwt-process-label">
               OUR WORKFLOW
@@ -313,7 +328,6 @@ const ProcessPage = () => {
             </p>
           </section>
 
-          {/* PROCESS CARDS */}
           <section className="bwt-process-grid">
             {processSteps.map((step) => (
               <article
@@ -337,7 +351,6 @@ const ProcessPage = () => {
             ))}
           </section>
 
-          {/* CTA */}
           <section className="bwt-process-banner">
             <h2>Ready to Start Your Project?</h2>
 

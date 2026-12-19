@@ -1,7 +1,7 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import bwtLogo from "../../assets/bwt-logo.webp";
+
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -268,7 +268,14 @@ const Header = () => {
       <header className="bwt-header">
         <div className="bwt-header-inner">
           <Link to="/" className="bwt-logo" onClick={closeMenu}>
-            <img src={bwtLogo} alt="Baranwal Web & Tech Logo" />
+            <img
+              src="/bwt-logo.webp"
+              alt="Baranwal Web & Tech Logo"
+              width="75"
+              height="75"
+              loading="eager"
+              fetchPriority="high"
+            />
 
             <div className="bwt-logo-text">
               BARANWAL
