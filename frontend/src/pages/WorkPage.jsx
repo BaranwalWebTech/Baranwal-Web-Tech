@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import SEO from "../components/SEO";
 
 const projects = [
   {
@@ -35,13 +35,10 @@ const projects = [
 const WorkPage = () => {
   return (
     <>
-      <Helmet>
-        <title>Our Portfolio & Projects | Baranwal Web & Tech</title>
-        <meta
-          name="description"
-          content="Explore website design and development project concepts by Baranwal Web & Tech. Discover creative, responsive digital experiences for fitness, beauty academies, healthcare and businesses."
-        />
-      </Helmet>
+      <SEO
+        title="Our Portfolio & Projects | Baranwal Web & Tech"
+        description="Explore website design and development project concepts by Baranwal Web & Tech. Discover creative, responsive digital experiences for fitness, beauty academies, healthcare and businesses."
+      />
 
       <style>{`
         .bwt-work {

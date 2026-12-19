@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import SEO from "../components/SEO";
 
 const processSteps = [
   {
@@ -74,13 +74,10 @@ const processSteps = [
 const ProcessPage = () => {
   return (
     <>
-      <Helmet>
-        <title>Our Website Development Process | Baranwal Web & Tech</title>
-        <meta
-          name="description"
-          content="Discover the six-step website development process at Baranwal Web & Tech, from project discovery and planning to UI/UX design, development, testing, launch and support."
-        />
-      </Helmet>
+      <SEO
+        title="Our Website Development Process | Baranwal Web & Tech"
+        description="Discover the six-step website development process at Baranwal Web & Tech, from project discovery and planning to UI/UX design, development, testing, launch and support."
+      />
 
       <style>{`
         .bwt-process {

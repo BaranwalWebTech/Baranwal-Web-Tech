@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Helmet } from "react-helmet-async";
+import SEO from "../components/SEO";
 
 const FAQPage = () => {
   const [activeFAQ, setActiveFAQ] = useState(0);
@@ -50,13 +50,10 @@ const FAQPage = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Frequently Asked Questions | Baranwal Web & Tech</title>
-        <meta
-          name="description"
-          content="Find answers to common questions about website development costs, project timelines, responsive design, website redesign, SEO services and maintenance at Baranwal Web & Tech."
-        />
-      </Helmet>
+      <SEO
+        title="Frequently Asked Questions | Baranwal Web & Tech"
+        description="Find answers to common questions about website development costs, project timelines, responsive design, website redesign, SEO services and maintenance at Baranwal Web & Tech."
+      />
 
       <style>{`
         .bwt-faq {
@@ -267,9 +264,8 @@ const FAQPage = () => {
           <div className="bwt-faq-list">
             {faqs.map((faq, index) => (
               <div
-                className={`bwt-faq-item ${
-                  activeFAQ === index ? "active" : ""
-                }`}
+                className={`bwt-faq-item ${activeFAQ === index ? "active" : ""
+                  }`}
                 key={index}
               >
                 <button

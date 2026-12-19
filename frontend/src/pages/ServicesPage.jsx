@@ -1,6 +1,6 @@
 
 import { Link, useParams } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import SEO from "../components/SEO";
 import {
   Globe,
   ShoppingCart,
@@ -110,10 +110,10 @@ const ServicesPage = () => {
 
   return (
     <>
-      <Helmet>
-        <title>{seoTitle}</title>
-        <meta name="description" content={seoDescription} />
-      </Helmet>
+      <SEO
+        title={seoTitle}
+        description={seoDescription}
+      />
 
       <style>{`
         .bwt-services-page {

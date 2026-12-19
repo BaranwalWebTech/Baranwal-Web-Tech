@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Helmet } from "react-helmet-async";
+import SEO from "../components/SEO";
 
 function ContactPage() {
   const [formData, setFormData] = useState({
@@ -100,13 +100,10 @@ function ContactPage() {
 
   return (
     <>
-      <Helmet>
-        <title>Contact Us | Baranwal Web & Tech</title>
-        <meta
-          name="description"
-          content="Contact Baranwal Web & Tech in Mumbai for professional website development, e-commerce websites, custom web applications, website redesign and SEO services. Discuss your project with us today!"
-        />
-      </Helmet>
+      <SEO
+        title="Contact Us | Baranwal Web & Tech"
+        description="Contact Baranwal Web & Tech in Mumbai for professional website development, e-commerce websites, custom web applications, website redesign and SEO services. Discuss your project with us today!"
+      />
 
       <style>{`
         .contact-page {
