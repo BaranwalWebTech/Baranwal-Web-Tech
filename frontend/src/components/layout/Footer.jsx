@@ -66,16 +66,19 @@ function Footer() {
           margin-bottom: 14px;
         }
 
+        /* Accessible footer navigation links */
         .footer-column a {
           color: #aebdd1;
-          text-decoration: none;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+          text-decoration-thickness: 1px;
           font-size: 14px;
-          transition: 0.3s;
+          transition: color 0.3s, padding 0.3s;
           overflow-wrap: anywhere;
         }
 
         .footer-column a:hover {
-          color: #00aeff;
+          color: #ffffff;
           padding-left: 4px;
         }
 
@@ -95,6 +98,13 @@ function Footer() {
 
         .footer-contact-item a {
           color: #aebdd1;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+          text-decoration-thickness: 1px;
+        }
+
+        .footer-contact-item a:hover {
+          color: #ffffff;
         }
 
         .footer-bottom {
@@ -110,7 +120,7 @@ function Footer() {
         }
 
         .footer-bottom p {
-          color: #8292a8;
+          color: #aebdd1;
           font-size: 13px;
           margin: 0;
           line-height: 1.7;
@@ -118,7 +128,9 @@ function Footer() {
 
         .footer-bottom a {
           color: #00aeff;
-          text-decoration: none;
+          text-decoration: underline;
+          text-underline-offset: 3px;
+          text-decoration-thickness: 1px;
         }
 
         .footer-bottom a:hover {
@@ -140,6 +152,7 @@ function Footer() {
           justify-content: center;
           color: #00aeff;
           font-size: 14px;
+          text-decoration: none;
           transition: 0.3s;
         }
 
@@ -147,6 +160,17 @@ function Footer() {
           background: #00aeff;
           color: #030c1d;
           border-color: #00aeff;
+        }
+
+        /* Visible keyboard focus */
+        .bwt-footer a:focus-visible {
+          outline: 2px solid #ffffff;
+          outline-offset: 4px;
+          border-radius: 2px;
+        }
+
+        .footer-social a:focus-visible {
+          border-radius: 50%;
         }
 
         @media (max-width: 950px) {
@@ -211,26 +235,31 @@ function Footer() {
                   Website Development
                 </Link>
               </li>
+
               <li>
                 <Link to="/services/ecommerce">
                   E-commerce Solutions
                 </Link>
               </li>
+
               <li>
                 <Link to="/services/custom-web-applications">
                   Custom Web Applications
                 </Link>
               </li>
+
               <li>
                 <Link to="/services/admin-dashboards">
                   Admin Dashboards
                 </Link>
               </li>
+
               <li>
                 <Link to="/services/website-redesign">
                   Website Redesign
                 </Link>
               </li>
+
               <li>
                 <Link to="/services/seo">
                   SEO Services
