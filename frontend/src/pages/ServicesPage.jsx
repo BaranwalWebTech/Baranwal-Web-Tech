@@ -12,18 +12,21 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
+
 const services = [
   {
     slug: "website-development",
     icon: Globe,
     title: "Website Development",
     description:
-      "Professional, responsive websites that help your business build a strong online presence.",
+      "Professional website design and development in Mumbai. We build responsive, fast-loading and user-friendly business websites that establish your online presence and help customers discover your services.",
     features: [
       "Responsive website design",
       "Modern user interfaces",
       "Fast-loading pages",
       "Mobile-friendly development",
+      "Business and corporate websites",
+      "SEO-friendly website structure",
     ],
   },
   {
@@ -31,12 +34,14 @@ const services = [
     icon: ShoppingCart,
     title: "E-commerce Solutions",
     description:
-      "Powerful online stores that make it easier to showcase products and sell online.",
+      "E-commerce website development for businesses looking to showcase products and sell online. Get a professional online storefront designed around your products and customers.",
     features: [
       "Online product catalogues",
       "Shopping cart experience",
       "Order management",
       "Responsive storefronts",
+      "Product and category pages",
+      "Customer-friendly shopping experience",
     ],
   },
   {
@@ -44,12 +49,14 @@ const services = [
     icon: Code,
     title: "Custom Web Applications",
     description:
-      "Tailored web applications built around your unique business workflows and requirements.",
+      "Custom web application development tailored to your business requirements, workflows and operational needs. Build digital tools that make everyday business tasks easier.",
     features: [
       "Custom functionality",
       "User authentication",
       "Database integration",
       "Business workflow solutions",
+      "Interactive web interfaces",
+      "Application management features",
     ],
   },
   {
@@ -57,12 +64,14 @@ const services = [
     icon: ChartNoAxesColumnIncreasing,
     title: "Admin Dashboards & Analytics",
     description:
-      "Organized dashboards that help you manage information and understand business activity.",
+      "Custom admin dashboards and management interfaces that help businesses organize information, manage customers and monitor important business activities.",
     features: [
       "Admin panels",
       "Data visualization",
       "Management interfaces",
       "Reporting dashboards",
+      "Customer management",
+      "Organized business data",
     ],
   },
   {
@@ -70,12 +79,14 @@ const services = [
     icon: RefreshCw,
     title: "Website Redesign & Maintenance",
     description:
-      "Refresh your existing website with a modern appearance and ongoing technical improvements.",
+      "Website redesign and maintenance services to modernize existing websites, improve usability, fix technical issues and keep your online presence up to date.",
     features: [
       "Modern visual redesign",
       "Responsive improvements",
       "Bug fixes and updates",
       "Website maintenance",
+      "User experience improvements",
+      "Technical website improvements",
     ],
   },
   {
@@ -83,12 +94,14 @@ const services = [
     icon: Search,
     title: "SEO Services",
     description:
-      "Improve your website's search visibility with practical search engine optimization.",
+      "Practical search engine optimization services to improve website structure, metadata, page performance and search visibility for businesses in Mumbai.",
     features: [
       "On-page SEO improvements",
       "Page titles and metadata",
       "Technical SEO checks",
       "Website performance improvements",
+      "Search-friendly content structure",
+      "Search Console setup guidance",
     ],
   },
 ];
