@@ -1,3 +1,4 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -8,6 +9,24 @@
   </url>
   <url>
     <loc>https://baranwal-web-tech.vercel.app/services</loc>
+  </url>
+  <url>
+    <loc>https://baranwal-web-tech.vercel.app/services/website-development</loc>
+  </url>
+  <url>
+    <loc>https://baranwal-web-tech.vercel.app/services/ecommerce</loc>
+  </url>
+  <url>
+    <loc>https://baranwal-web-tech.vercel.app/services/custom-web-applications</loc>
+  </url>
+  <url>
+    <loc>https://baranwal-web-tech.vercel.app/services/admin-dashboards</loc>
+  </url>
+  <url>
+    <loc>https://baranwal-web-tech.vercel.app/services/website-redesign</loc>
+  </url>
+  <url>
+    <loc>https://baranwal-web-tech.vercel.app/services/seo</loc>
   </url>
   <url>
     <loc>https://baranwal-web-tech.vercel.app/work</loc>
