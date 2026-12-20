@@ -1,4 +1,4 @@
-
+import WorkPage from "../../pages/WorkPage";
 import heroVisual from "../../assets/bwt-hero-visual.webp";
 
 const Hero = () => {
@@ -267,7 +267,7 @@ const Hero = () => {
             </p>
 
             <div className="bwt-hero-actions">
-              <a href="#projects" className="bwt-explore-btn">
+              <a href="/work" className="bwt-explore-btn">
                 Explore Our Work <span>→</span>
               </a>
 
