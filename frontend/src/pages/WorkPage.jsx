@@ -25,12 +25,12 @@ const projects = [
   {
     number: "03",
     category: "Healthcare",
-    title: "Clinic Website",
+    title: "Vitalis Clinic",
     description:
-      "A clinic website concept focused on presenting healthcare services and making information accessible.",
-    type: "Concept Project",
+      "A clinic website designed to present healthcare services and provide an accessible online experience.",
+    type: "Live Project",
     theme: "clinic",
-    url: null,
+    url: "https://vitalis-clinic-five.vercel.app/",
   },
 ];
 
@@ -311,16 +311,14 @@ const WorkPage = () => {
 
                   <p>{project.description}</p>
 
-                  {project.url && (
-                    <a
-                      href={project.url}
-                      className="bwt-project-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Visit Website ↗
-                    </a>
-                  )}
+                  <a
+                    href={project.url}
+                    className="bwt-project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Visit Website ↗
+                  </a>
                 </div>
               </article>
             ))}
