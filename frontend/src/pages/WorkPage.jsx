@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
 
@@ -6,9 +5,9 @@ const projects = [
   {
     number: "01",
     category: "Fitness & Wellness",
-    title: "FitZone Fitness",
+    title: "FitZone Fitness Website",
     description:
-      "A fully deployed fitness website featuring a modern design and an online experience for fitness enthusiasts.",
+      "A complete fitness website featuring training programs, memberships and a modern fitness-focused online experience.",
     type: "Live Project",
     theme: "fitness",
     url: "https://fit-zone-fitness.vercel.app/",
@@ -16,11 +15,12 @@ const projects = [
   {
     number: "02",
     category: "Education & Beauty",
-    title: "Beauty Academy Website",
+    title: "Sisters Beauty Academy",
     description:
-      "A beauty academy website concept designed to present courses, training and academy information.",
-    type: "Concept Project",
+      "A beauty academy website designed to showcase courses, beauty training and academy information.",
+    type: "Live Project",
     theme: "beauty",
+    url: "https://sisters-beauty-academy.vercel.app/",
   },
   {
     number: "03",
@@ -30,6 +30,7 @@ const projects = [
       "A clinic website concept focused on presenting healthcare services and making information accessible.",
     type: "Concept Project",
     theme: "clinic",
+    url: null,
   },
 ];
 
@@ -38,7 +39,7 @@ const WorkPage = () => {
     <>
       <SEO
         title="Our Portfolio & Projects | Baranwal Web & Tech"
-        description="Explore website design and development projects by Baranwal Web & Tech, including our live FitZone Fitness website and concepts for beauty academies and healthcare businesses."
+        description="Explore website design and development projects by Baranwal Web & Tech, including fitness, beauty academy and healthcare websites."
       />
 
       <style>{`
@@ -188,11 +189,11 @@ const WorkPage = () => {
 
         .bwt-project-link {
           display: inline-block;
-          margin-top: 20px;
+          margin-top: 22px;
           color: #00aeff;
+          text-decoration: none;
           font-size: 14px;
           font-weight: 700;
-          text-decoration: none;
           transition: 0.25s ease;
         }
 
@@ -317,7 +318,7 @@ const WorkPage = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Visit Live Website →
+                      Visit Website ↗
                     </a>
                   )}
                 </div>
