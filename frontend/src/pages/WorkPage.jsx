@@ -6,11 +6,12 @@ const projects = [
   {
     number: "01",
     category: "Fitness & Wellness",
-    title: "Fitness Website",
+    title: "FitZone Fitness",
     description:
-      "A fitness website concept focused on training programs, memberships and a strong online presence.",
-    type: "Concept Project",
+      "A fully deployed fitness website featuring a modern design and an online experience for fitness enthusiasts.",
+    type: "Live Project",
     theme: "fitness",
+    url: "https://fit-zone-fitness.vercel.app/",
   },
   {
     number: "02",
@@ -37,7 +38,7 @@ const WorkPage = () => {
     <>
       <SEO
         title="Our Portfolio & Projects | Baranwal Web & Tech"
-        description="Explore website design and development project concepts by Baranwal Web & Tech. Discover creative, responsive digital experiences for fitness, beauty academies, healthcare and businesses."
+        description="Explore website design and development projects by Baranwal Web & Tech, including our live FitZone Fitness website and concepts for beauty academies and healthcare businesses."
       />
 
       <style>{`
@@ -185,6 +186,21 @@ const WorkPage = () => {
           line-height: 1.8;
         }
 
+        .bwt-project-link {
+          display: inline-block;
+          margin-top: 20px;
+          color: #00aeff;
+          font-size: 14px;
+          font-weight: 700;
+          text-decoration: none;
+          transition: 0.25s ease;
+        }
+
+        .bwt-project-link:hover {
+          color: #ffffff;
+          transform: translateX(4px);
+        }
+
         .bwt-work-cta {
           margin-top: 80px;
           padding: 50px 30px;
@@ -258,10 +274,9 @@ const WorkPage = () => {
           </h1>
 
           <p className="bwt-work-intro">
-            Explore our digital project concepts and
-            creative work. We focus on building modern,
-            responsive and business-focused digital
-            experiences.
+            Explore our digital projects and creative work.
+            We focus on building modern, responsive and
+            business-focused digital experiences.
           </p>
 
           <section className="bwt-work-grid">
@@ -294,6 +309,17 @@ const WorkPage = () => {
                   <h3>{project.title}</h3>
 
                   <p>{project.description}</p>
+
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      className="bwt-project-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Visit Live Website →
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
